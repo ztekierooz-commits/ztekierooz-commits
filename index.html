@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>I.E. 0151 Micaela Bastidas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4ff;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR MODERNA ===== */
+        .navbar {
+            background: #f0f4ff;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+            padding: 0.8rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(236, 72, 153, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-align: center;
+            line-height: 1.2;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .logo-text span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.65rem;
+            color: #ec4899;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ec4899, #f472b6);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ec4899;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-contacto {
+            background: linear-gradient(135deg, #ec4899, #f472b6) !important;
+            color: white !important;
+            padding: 0.6rem 1.8rem !important;
+            border-radius: 50px !important;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s !important;
+        }
+
+        .btn-contacto::after {
+            display: none !important;
+        }
+
+        .btn-contacto:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        /* ===== HERO MODERNO ===== */
+        .hero {
+           background: 
+        linear-gradient(rgba(15, 10, 42, 0.4), rgba(30, 27, 75, 0.5)),
+        url('imagenes/Fcolegio.png') 
+        no-repeat center center/cover;
+    background-attachment: fixed;
+    color: white;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(236, 72, 153, 0.15);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -20%;
+            width: 500px;
+            height: 500px;
+            background: rgba(124, 58, 237, 0.15);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, #ffffff, #fbcfe8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, #fcd34d, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content .institucion {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            -webkit-text-fill-color: white;
+        }
+
+        .hero-content .lema {
+            font-size: 1rem;
+            font-style: italic;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            -webkit-text-fill-color: white;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fcd34d, #f59e0b);
+            color: #1e1b4b;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* ===== DESTACADOS ===== */
+        .destacados {
+            max-width: 1200px;
+            margin: -2.5rem auto 0;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .destacado-card {
+            background: white;
+            padding: 1.8rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(236, 72, 153, 0.08);
+        }
+
+        .destacado-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.12);
+        }
+
+        .destacado-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .destacado-card h4 {
+            color: #1e293b;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .destacado-card p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .destacado-card .gradient-line {
+            width: 40px;
+            height: 3px;
+            margin: 0.5rem auto 0;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #ec4899, #f472b6);
+        }
+
+        /* ===== NOTICIAS ===== */
+        .noticias {
+            padding: 5rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .section-title span {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+        }
+
+        .noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .noticia-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(236, 72, 153, 0.06);
+        }
+
+        .noticia-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.1);
+        }
+
+        .noticia-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .noticia-body {
+            padding: 1.5rem;
+        }
+
+        .noticia-body .fecha {
+            font-size: 0.7rem;
+            color: #ec4899;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .noticia-body h4 {
+            color: #1e293b;
+            margin: 0.4rem 0;
+            font-size: 1.1rem;
+        }
+
+        .noticia-body p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .btn-leer {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.8rem;
+            color: #ec4899;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: gap 0.3s;
+        }
+
+        .btn-leer:hover {
+            gap: 0.6rem;
+        }
+
+        /* ===== SOBRE NOSOTROS ===== */
+        .about {
+            background: #f0f4ff;
+            padding: 5rem 2rem;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(236, 72, 153, 0.1);
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 1.2rem;
+        }
+
+        .about-text h2 span {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            color: #475569;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .about-text .highlight-box {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            border-left: 4px solid #ec4899;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .about-text .highlight-box strong {
+            color: #ec4899;
+        }
+
+        /* ===== CONTACTO ===== */
+        .contacto {
+            background: linear-gradient(135deg, #0f0a2a, #1e1b4b);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contacto h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .contacto p {
+            opacity: 0.85;
+            margin-bottom: 1.5rem;
+        }
+
+        .contacto-info {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contacto-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0f0a2a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+        }
+
+        .footer a {
+            color: #fcd34d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        .footer .footer-social a {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .footer .footer-social a:hover {
+            color: #fcd34d;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.8rem 1.2rem;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .destacados {
+                grid-template-columns: 1fr 1fr;
+                margin-top: -1.5rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contacto-info {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .contacto-item {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .destacados {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="imagenes/Flogo.png" alt="Logo I.E. 0151 Micaela Bastidas" style="width: 60px; height: 60px; border-radius: 20px; object-fit: cover;">
+            <div class="logo-text">
+                Micaela Bastidas
+                <span>✨ Educando con calidad y valores</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#noticias">Noticias</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto" class="btn-contacto">Contactarnos</a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">📍 UGEL 05 – SAN JUAN DE LURIGANCHO</div>
+            <h1>I.E. 0151 <span class="highlight">Micaela Bastidas</span></h1>
+            <p class="institucion">🌟 Institución Educativa N.º 0151</p>
+            <p class="lema">
+                "Formamos estudiantes íntegros, creativos y comprometidos con su comunidad desde inicial hasta secundaria."
+            </p>
+            <div class="hero-buttons">
+                <a href="#noticias" class="btn-primary">📰 Ver Noticias</a>
+                <a href="#contacto" class="btn-secondary">📞 Contactarnos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DESTACADOS ===== -->
+    <div class="destacados">
+        <div class="destacado-card">
+            <div class="icon">🧸</div>
+            <h4>Inicial</h4>
+            <p>3 a 5 años</p>
+            <div class="gradient-line"></div>
+        </div>
+        <div class="destacado-card">
+            <div class="icon">📚</div>
+            <h4>Primaria</h4>
+            <p>1° a 6° grado</p>
+            <div class="gradient-line"></div>
+        </div>
+        <div class="destacado-card">
+            <div class="icon">🎓</div>
+            <h4>Secundaria</h4>
+            <p>1° a 5° año</p>
+            <div class="gradient-line"></div>
+        </div>
+        <div class="destacado-card">
+            <div class="icon">🏫</div>
+            <h4>+30 años</h4>
+            <p>Formando generaciones</p>
+            <div class="gradient-line"></div>
+        </div>
+    </div>
+
+    <!-- ===== NOTICIAS ===== -->
+    <section id="noticias" class="noticias">
+        <h2 class="section-title">📰 Últimas <span>Noticias</span></h2>
+        <p class="section-subtitle">Mantente informado sobre las actividades de nuestra institución</p>
+        <div class="noticias-grid">
+            <div class="noticia-card">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600" alt="Estudiantes" class="noticia-img">
+                <div class="noticia-body">
+                    <span class="fecha">📅 15 de junio, 2026</span>
+                    <h4>Jornada de Convivencia Escolar</h4>
+                    <p>Nuestra institución realizó una jornada de integración con el lema "Todos somos uno".</p>
+                    <a href="#" class="btn-leer">Leer más →</a>
+                </div>
+            </div>
+            <div class="noticia-card">
+                <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=600" alt="Docentes" class="noticia-img">
+                <div class="noticia-body">
+                    <span class="fecha">📅 10 de junio, 2026</span>
+                    <h4>Capacitación Docente</h4>
+                    <p>Nuestros docentes participaron en un taller de innovación educativa y tecnología.</p>
+                    <a href="#" class="btn-leer">Leer más →</a>
+                </div>
+            </div>
+            <div class="noticia-card">
+                <img src="https://images.unsplash.com/photo-1648801098849-565ca6939c56?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D=600" alt="Estudiantes" class="noticia-img">
+                <div class="noticia-body">
+                    <span class="fecha">📅 5 de junio, 2026</span>
+                    <h4>Olimpiadas Deportivas</h4>
+                    <p>Estudiantes de secundaria participaron en las olimpiadas intercolegiales.</p>
+                    <a href="#" class="btn-leer">Leer más →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOBRE NOSOTROS ===== -->
+    <<section id="nosotros" class="about">
+        <div class="about-container">
+        <img src="imagenes/Fmicaela.png" alt="Estudiantes I.E. 0151 Micaela Bastidas" class="about-image">
+            <div class="about-text">
+                <h2>Sobre <span>nuestra institución</span></h2>
+                <p>La <strong>Institución Educativa 0151 "Micaela Bastidas"</strong> es una escuela pública ubicada en el distrito de <strong>San Juan de Lurigancho</strong>, bajo la jurisdicción de la <strong>UGEL 05</strong>.</p>
+                <p>Nuestra institución lleva el nombre de <strong>Micaela Bastidas</strong>, heroína de la independencia del Perú, como símbolo de valentía, lucha y compromiso con la libertad y la justicia social.</p>
+                <p>Ofrecemos una educación de calidad desde el nivel <strong>inicial hasta secundaria</strong>, formando estudiantes íntegros, creativos y comprometidos con su comunidad.</p>
+                <div class="highlight-box">
+                    <p><strong>🎯 Misión:</strong> Formar estudiantes con excelencia académica, valores humanos y compromiso social.</p>
+                    <p style="margin-top: 0.5rem;"><strong>👁️ Visión:</strong> Ser una institución educativa líder en la formación integral de niños y jóvenes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto" class="contacto">
+        <h2>📞 Contáctanos</h2>
+        <p>Estamos ubicados en San Juan de Lurigancho. ¡Te esperamos!</p>
+        <div class="contacto-info">
+            <span class="contacto-item">📍 Av. Principal S/N, San Juan de Lurigancho</span>
+            <span class="contacto-item">📞 (01) 555-0151</span>
+            <span class="contacto-item">✉️ info@ie0151micaela.edu.pe</span>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>© 2026 <strong>I.E. 0151 Micaela Bastidas</strong> — Todos los derechos reservados</p>
+        <p style="margin-top: 0.3rem;">💻 Desarrollado por <a href="#">Noah Tech Solutions</a></p>
+        <div class="footer-social">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+            <a href="#" aria-label="WhatsApp">💬</a>
+        </div>
+    </footer>
+
+    <!-- ===== SMOOTH SCROLL ===== -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
